@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}Analyze Screenshot{% endblock %}
+{% block content %}
+<section class="hero">
+    <p class="eyebrow">AI + OCR + Machine Learning</p>
+    <h1>Detect fraud from UPI payment screenshots in seconds.</h1>
+    <p class="lead">
+        Upload a payment confirmation screenshot. The system extracts transaction fields,
+        scores fraud probability, and classifies risk as safe, suspicious, or fraudulent.
+    </p>
+</section>
+
+<section class="card upload-card">
+    <h2>Upload UPI Screenshot</h2>
+    <form action="{{ url_for('analyze') }}" method="post" enctype="multipart/form-data" class="upload-form">
+        <label for="screenshot" class="file-label">Choose payment screenshot</label>
+        <input id="screenshot" name="screenshot" type="file" accept="image/png,image/jpeg,image/jpg,image/webp" required />
+        <button type="submit">Analyze Transaction</button>
+    </form>
+</section>
+{% endblock %}

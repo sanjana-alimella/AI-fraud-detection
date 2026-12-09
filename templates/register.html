@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+{% block title %}Create Admin Account{% endblock %}
+{% block content %}
+<section class="card login-card">
+    <h2>Create Admin Account</h2>
+    <form method="post" class="login-form" id="registerForm">
+        <label>Username</label>
+        <input
+            type="text"
+            name="username"
+            placeholder="Choose a username"
+            required
+            minlength="3"
+            maxlength="40"
+        />
+
+        <label>Password</label>
+        <div class="password-wrap">
+            <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="At least 6 characters"
+                required
+                minlength="6"
+            />
+            <button type="button" class="toggle-pw" onclick="togglePw('password')">Show</button>
+        </div>
+
+        <label>Confirm Password</label>
+        <div class="password-wrap">
+            <input
+                type="password"
+                id="confirm_password"
+                name="confirm_password"
+                placeholder="Repeat your password"
+                required
+            />
+            <button type="button" class="toggle-pw" onclick="togglePw('confirm_password')">Show</button>
+        </div>
+
+        <div id="pw-match-msg" class="pw-hint hidden">Passwords do not match.</div>
+
+        <button type="submit">Create Account</button>
+    </form>
+
+    <div class="auth-divider">
+        <span>Already have an account?</span>
+    </div>
+    <a href="{{ url_for('admin_login') }}" class="create-account-btn">Back to Login</a>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>
+function togglePw(id) {
+    const inp = document.getElementById(id);
+    inp.type = inp.type === 'password' ? 'text' : 'password';
+}
+
+document.getElementById('registerForm').addEventListener('submit', function (e) {
+    const pw = document.getElementById('password').value;
+    const cp = document.getElementById('confirm_password').value;
+    const msg = document.getElementById('pw-match-msg');
+    if (pw !== cp) {
+        e.preventDefault();
+        msg.classList.remove('hidden');
+    } else {
+        msg.classList.add('hidden');
+    }
+});
+</script>
+{% endblock %}

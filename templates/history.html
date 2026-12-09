@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% block title %}Transaction History{% endblock %}
+{% block content %}
+<section class="dashboard-top">
+    <h1>Transaction History</h1>
+    <div class="top-actions">
+        <a href="{{ url_for('dashboard') }}" class="secondary-btn">Back to Dashboard</a>
+    </div>
+</section>
+
+<section class="card">
+    <form method="get" class="filters">
+        <select name="label">
+            <option value="">All Labels</option>
+            <option value="Safe Transaction" {% if label == 'Safe Transaction' %}selected{% endif %}>Safe Transaction</option>
+            <option value="Suspicious Transaction" {% if label == 'Suspicious Transaction' %}selected{% endif %}>Suspicious Transaction</option>
+            <option value="Fraudulent Transaction" {% if label == 'Fraudulent Transaction' %}selected{% endif %}>Fraudulent Transaction</option>
+        </select>
+        <input type="date" name="start_date" value="{{ start_date }}" />
+        <input type="date" name="end_date" value="{{ end_date }}" />
+        <button type="submit">Apply Filters</button>
+    </form>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Txn ID</th>
+                    <th>UPI ID</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                    <th>Receiver</th>
+                    <th>Prediction</th>
+                    <th>Fraud %</th>
+                    <th>Analyzed At</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in rows %}
+                <tr>
+                    <td>{{ row.id }}</td>
+                    <td>{{ row.transaction_id or '-' }}</td>
+                    <td>{{ row.upi_id or '-' }}</td>
+                    <td>Rs {{ row.amount }}</td>
+                    <td>{{ row.payment_status or '-' }}</td>
+                    <td>{{ row.receiver_name or '-' }}</td>
+                    <td>{{ row.prediction_label }}</td>
+                    <td>{{ (row.fraud_probability * 100)|round(2) }}%</td>
+                    <td>{{ row.created_at }}</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="9">No transactions found for selected filters.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

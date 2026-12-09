@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block title %}Prediction Result{% endblock %}
+{% block content %}
+<section class="card">
+    <h2>Fraud Analysis Result</h2>
+    <div class="result-grid">
+        <div>
+            <img src="{{ url_for('uploaded_file', filename=image_name) }}" alt="Uploaded screenshot" class="receipt-image" />
+            <p class="tiny">Uploaded file: {{ image_name }}</p>
+        </div>
+        <div>
+            <div class="prediction-box {{ prediction.risk_level|lower }}">
+                <h3>{{ prediction.label }}</h3>
+                <p>Risk Level: <strong>{{ prediction.risk_level }}</strong></p>
+                <p>Fraud Probability: <strong>{{ (prediction.fraud_probability * 100)|round(2) }}%</strong></p>
+            </div>
+            <ul class="details">
+                <li><strong>Transaction ID:</strong> {{ parsed.transaction_id or 'Not detected' }}</li>
+                <li><strong>UPI ID:</strong> {{ parsed.upi_id or 'Not detected' }}</li>
+                <li><strong>Amount:</strong> Rs {{ parsed.amount }}</li>
+                <li><strong>Date/Time:</strong> {{ parsed.transaction_time or 'Not detected' }}</li>
+                <li><strong>Status:</strong> {{ parsed.payment_status or 'Not detected' }}</li>
+                <li><strong>Receiver:</strong> {{ parsed.receiver_name or 'Not detected' }}</li>
+            </ul>
+        </div>
+    </div>
+
+    <h3>Raw OCR Text</h3>
+    <pre class="ocr-text">{{ extracted_text }}</pre>
+
+    <a href="{{ url_for('index') }}" class="secondary-btn">Analyze Another Screenshot</a>
+</section>
+{% endblock %}

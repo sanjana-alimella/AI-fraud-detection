@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block title %}Login – FraudVision AI{% endblock %}
+{% block content %}
+<section class="card login-card" style="max-width:420px;margin:60px auto;">
+    <div class="login-logo">
+        <span class="login-icon">🛡️</span>
+        <h2>FraudVision AI</h2>
+        <p class="lead" style="font-size:0.95rem;">Sign in to analyze UPI payment screenshots</p>
+    </div>
+
+    <form method="post" class="login-form">
+        <label>Username</label>
+        <input type="text" name="username" placeholder="Enter your username" required autofocus />
+
+        <label>Password</label>
+        <div class="password-wrap">
+            <input type="password" id="pw" name="password" placeholder="Enter your password" required />
+            <button type="button" class="toggle-pw" onclick="togglePw('pw')">Show</button>
+        </div>
+
+        <button type="submit">Sign In</button>
+    </form>
+
+    <div class="auth-divider"><span>New here?</span></div>
+    <a href="{{ url_for('admin_register') }}" class="create-account-btn">Create Account</a>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>
+function togglePw(id) {
+    const inp = document.getElementById(id);
+    inp.type = inp.type === 'password' ? 'text' : 'password';
+}
+</script>
+{% endblock %}

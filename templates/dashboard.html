@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block title %}Fraud Dashboard{% endblock %}
+{% block content %}
+<section class="dashboard-top">
+    <h1>Fraud Analytics Dashboard</h1>
+    <div class="top-actions">
+        <a href="{{ url_for('history') }}" class="secondary-btn">Transaction History</a>
+        <a href="{{ url_for('admin_logout') }}" class="secondary-btn">Logout</a>
+    </div>
+</section>
+
+<section id="fraud-alert" class="alert-banner hidden"></section>
+
+<section class="stats-grid">
+    <article class="stat-card"><h3>Total Screenshots</h3><p id="stat-total">{{ stats.total }}</p></article>
+    <article class="stat-card"><h3>Fraud Detected</h3><p id="stat-fraud">{{ stats.fraud }}</p></article>
+    <article class="stat-card"><h3>Suspicious</h3><p id="stat-suspicious">{{ stats.suspicious }}</p></article>
+    <article class="stat-card"><h3>Safe</h3><p id="stat-safe">{{ stats.safe }}</p></article>
+    <article class="stat-card"><h3>Fraud Percentage</h3><p id="stat-rate">{{ stats.fraud_percentage }}%</p></article>
+</section>
+
+<section class="chart-grid">
+    <article class="card chart-card">
+        <h3>Fraud Trends Over Time</h3>
+        <canvas id="trendChart"></canvas>
+    </article>
+    <article class="card chart-card">
+        <h3>Transaction Amount Distribution</h3>
+        <canvas id="amountChart"></canvas>
+    </article>
+    <article class="card chart-card wide">
+        <h3>Fraud Heatmap by Amount and Hour</h3>
+        <canvas id="heatmapCanvas" width="780" height="320"></canvas>
+        <p class="tiny">Y-axis bins: &lt;1k, 1k-3k, 3k-7k, 7k-15k, 15k+</p>
+    </article>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}
